@@ -1,0 +1,72 @@
+{
+  "id": "myc-root",
+  "type": "column",
+  "titlebar": "none",
+  "traffic_lights": [16, 14],
+  "theme": "graphite",
+  "preview": "layouts/mycelium.png",
+  "font": "Geist Mono",
+  "font_size": 13,
+  "ui_font": "IBM Plex Sans",
+  "terminal_padding": [10, 12],
+  "colors": {
+    "background": "#13171e",
+    "canvas": "#0b0d12",
+    "chrome": "#11141a",
+    "surface": "#11141a",
+    "popover": "#1b2029",
+    "raised": "#1b2029",
+    "hover": "#ffffff0a",
+    "selected": "#ffffff0f",
+    "border": "#ffffff14",
+    "input": "#ffffff26",
+    "foreground": "#eaecef",
+    "muted": "#a9afb7",
+    "dim": "#7c848d",
+    "accent": "#5dd4e0",
+    "accent_foreground": "#06181b",
+    "solid": "#5dd4e0",
+    "solid_foreground": "#06181b",
+    "selection": "#1d4a52",
+    "working": "#5dd4e0",
+    "blocked": "#e0b25a",
+    "done": "#4fc296",
+    "idle": "#7c848d"
+  },
+  "background": "#0b0d12",
+  "divider": { "width": 1, "color": "#ffffff14" },
+  "children": [
+    { "id": "myc-bar", "type": "block", "size": { "px": 40 }, "window_drag": true,
+      "content": { "mod": "mycelium", "props": { "role": "bar" } } },
+    {
+      "id": "myc-body",
+      "type": "row",
+      "divider": { "width": 1, "color": "#ffffff14" },
+      "children": [
+        { "id": "myc-rooms", "type": "block", "size": { "px": 248 }, "min": 200, "max": 400,
+          "background": "#11141a",
+          "content": { "mod": "mycelium", "props": { "role": "rooms" } } },
+        {
+          "id": "myc-work",
+          "type": "column",
+          "resizable": false,
+          "children": [
+            { "id": "myc-network", "type": "block", "size": { "px": 200 },
+              "content": { "mod": "mycelium", "props": { "role": "network" } } },
+            { "id": "myc-tabs", "type": "block", "size": { "px": 34 }, "content": { "mod": "tabs" } },
+            { "id": "myc-terminals", "type": "block", "padding": [8, 10],
+              "content": { "tab": "active",
+                "pane": { "gap": 8, "radius": 8, "lone": true, "background": "#13171e",
+                  "border": { "width": 1, "color": "#ffffff14" },
+                  "focus": { "width": 1, "color": "#5dd4e066" },
+                  "header": { "content": { "mod": "mycelium", "props": { "role": "pane" } },
+                    "height": 30, "position": "top", "reveal": "always" } } } }
+          ]
+        },
+        { "id": "myc-channel", "type": "block", "size": { "px": 380 }, "min": 280, "max": 640,
+          "background": "#13171e",
+          "content": { "mod": "mycelium", "props": { "role": "channel" } } }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "place": "none",
+  "title": "Mycelium",
+  "palette": [
+    { "title": "Mycelium: show demo data", "command": "mycelium.demo", "words": "preview sample" }
+  ]
+}
