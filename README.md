@@ -6,7 +6,7 @@ coding agents, from the people who make
 
 | Layout | |
 | --- | --- |
-| [Mycelium](mycelium/) | your agents as nodes on a mycelial network, with what Mycelium says is waiting on you and who is in each room |
+| [Mycelium](mycelium/) | laid out like the Mycelium app: your rooms on the left, the open room's channel on the right, terminals between |
 
 Each layout folder is laid out like `~/.config/herdr-app`, with a `RECIPE.md`
 that's enough to build it again from an empty folder.
@@ -21,5 +21,5 @@ Or copy it by hand: `layouts/mycelium.json` into `~/.config/herdr-app/layouts/`
 and `mods/mycelium/` into `~/.config/herdr-app/mods/`. Then pick it with
 Ctrl+Shift+L, or in Settings.
 
-The Mycelium layout runs the `mycelium` CLI to read your rooms. It only reads,
-and without the CLI it works as a plain layout.
+The Mycelium layout runs the `mycelium` CLI to read your rooms and their
+channels. It only reads, and without the CLI it works as a plain layout.

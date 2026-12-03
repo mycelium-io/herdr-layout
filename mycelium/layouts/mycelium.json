@@ -1,8 +1,8 @@
 {
   "id": "myc-root",
-  "type": "row",
+  "type": "column",
   "titlebar": "none",
-  "traffic_lights": [18, 22],
+  "traffic_lights": [16, 14],
   "theme": "graphite",
   "preview": "layouts/mycelium.png",
   "font": "Geist Mono",
@@ -17,7 +17,7 @@
     "popover": "#1b2029",
     "raised": "#1b2029",
     "hover": "#ffffff0a",
-    "selected": "#5dd4e01f",
+    "selected": "#ffffff0f",
     "border": "#ffffff14",
     "input": "#ffffff26",
     "foreground": "#eaecef",
@@ -36,36 +36,34 @@
   "background": "#0b0d12",
   "divider": { "width": 1, "color": "#ffffff14" },
   "children": [
+    { "id": "myc-bar", "type": "block", "size": { "px": 40 }, "window_drag": true,
+      "content": { "mod": "mycelium", "props": { "role": "bar" } } },
     {
-      "id": "myc-side",
-      "type": "column",
-      "size": { "px": 272 },
-      "min": 220,
-      "max": 420,
-      "background": "#11141a",
+      "id": "myc-body",
+      "type": "row",
+      "divider": { "width": 1, "color": "#ffffff14" },
       "children": [
-        { "id": "myc-brand", "type": "block", "size": { "px": 76 }, "window_drag": true,
-          "content": { "mod": "mycelium", "props": { "role": "brand" } } },
-        { "id": "myc-panel", "type": "block",
-          "content": { "mod": "mycelium", "props": { "role": "side" } } }
-      ]
-    },
-    {
-      "id": "myc-work",
-      "type": "column",
-      "resizable": false,
-      "children": [
-        { "id": "myc-network", "type": "block", "size": { "px": 216 }, "window_drag": true,
-          "content": { "mod": "mycelium" } },
-        { "id": "myc-tabs", "type": "block", "size": { "px": 34 }, "background": "#0b0d12",
-          "content": { "mod": "tabs" } },
-        { "id": "myc-terminals", "type": "block", "padding": [8, 10], "background": "#0b0d12",
-          "content": { "tab": "active",
-            "pane": { "gap": 8, "radius": 8, "lone": true, "background": "#13171e",
-              "border": { "width": 1, "color": "#ffffff14" },
-              "focus": { "width": 1, "color": "#5dd4e066" },
-              "header": { "content": { "mod": "mycelium", "props": { "role": "pane" } },
-                "height": 30, "position": "top", "reveal": "always" } } } }
+        { "id": "myc-rooms", "type": "block", "size": { "px": 248 }, "min": 200, "max": 400,
+          "background": "#11141a",
+          "content": { "mod": "mycelium", "props": { "role": "rooms" } } },
+        {
+          "id": "myc-work",
+          "type": "column",
+          "resizable": false,
+          "children": [
+            { "id": "myc-tabs", "type": "block", "size": { "px": 34 }, "content": { "mod": "tabs" } },
+            { "id": "myc-terminals", "type": "block", "padding": [8, 10],
+              "content": { "tab": "active",
+                "pane": { "gap": 8, "radius": 8, "lone": true, "background": "#13171e",
+                  "border": { "width": 1, "color": "#ffffff14" },
+                  "focus": { "width": 1, "color": "#5dd4e066" },
+                  "header": { "content": { "mod": "mycelium", "props": { "role": "pane" } },
+                    "height": 30, "position": "top", "reveal": "always" } } } }
+          ]
+        },
+        { "id": "myc-channel", "type": "block", "size": { "px": 380 }, "min": 280, "max": 640,
+          "background": "#13171e",
+          "content": { "mod": "mycelium", "props": { "role": "channel" } } }
       ]
     }
   ]

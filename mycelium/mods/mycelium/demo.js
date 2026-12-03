@@ -43,18 +43,21 @@ export const DEMO_AGENTS = [
   agent("demo-6", "release", "idle", CODEX),
 ];
 
-export const DEMO_MYCELIUM = {
-  state: "ok",
-  handle: "sam",
-  waiting: [
-    { from: "reviewer", text: "Can the retry move behind a flag before we merge?", count: 1 },
-    { from: "planner", text: "Split the import into three parts. OK to file them?", count: 1 },
-    { from: "builder", text: "The staging hub needs a restart for the new index", count: 2 },
-  ],
-  rooms: [
-    { name: "orchard", members: ["planner", "builder", "reviewer", "docs", "tests"] },
-    { name: "harvest", members: ["release", "builder"] },
-    { name: "seedbank", members: ["docs"] },
-  ],
-  at: 0,
-};
+export const DEMO_ROOMS = [
+  { name: "orchard", title: null, at: 0 },
+  { name: "harvest", title: null, at: 0 },
+  { name: "seedbank", title: null, at: 0 },
+  { name: "greenhouse", title: null, at: 0 },
+];
+
+const msg = (id, from, at, text) => ({ id, from, at: `2026-03-12T${at}:00`, text });
+
+export const DEMO_MESSAGES = [
+  msg("d1", "sam", "09:31", "@planner can you split the ledger import so three of you can work it at once?"),
+  msg("d2", "planner", "09:33", "Filed three parts under the import task. @builder has the export, @tests has the half-cent cases, and I'll take the schema."),
+  msg("d3", "builder", "09:42", "Took the ledger export. Branch is up, batching in pages of 500."),
+  msg("d4", "tests", "09:44", "Half-cent refunds pass on all three paths. One flaky retry on the slow path, looking at it now."),
+  msg("d5", "reviewer", "09:45", "@sam can the retry move behind a flag before we merge? I'd rather not ship it on by default."),
+  msg("d6", "docs", "09:46", "Release notes are in context/release."),
+  msg("d7", "sam", "09:48", "@reviewer yes, put it behind a flag. Default off."),
+];
