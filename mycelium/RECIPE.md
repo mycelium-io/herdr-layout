@@ -2,7 +2,9 @@
 
 Herdr laid out like the [Mycelium](https://github.com/mycelium-io/mycelium)
 app. Your rooms are on the left and the open room's channel is on the right,
-with your terminals between them. Your Herdr agents are listed under the rooms.
+with your terminals between them. Over the terminals, your agents glow as
+nodes on a mycelial network: a working agent pulses and one that needs you
+bounces. They're listed under the rooms too.
 
 ![Mycelium](preview.png)
 
@@ -27,8 +29,15 @@ dark colors:
      program's icon, the tab name, a status dot and the status word. A blocked
      agent's word is "needs you" in amber. The focused agent's row is
      highlighted.
-3. **The work column**: Herdr's own tab bar (`tabs`, 34px), then the active
-   tab's terminals. Each pane is a card (`#13171e`, radius 8, 1px border, cyan
+3. **The work column**:
+   - **The network**, 200px. Grown mycelial hyphae in cyan (`#5dd4e0`) and
+     violet (`#b99af0`) on a night gradient. Top left, "The network" in
+     Cormorant Garamond SemiBold Italic, 32px, with "6 agents on it" under it.
+     Top right, counts with dots for working, need you and done. Each agent is
+     a node on a fork of the network: a 10px dot in a 24px ring in its status
+     color, with a small dark label under it holding the program icon and the
+     tab name. A blocked agent's label adds "needs you" in amber.
+   - Herdr's own tab bar (`tabs`, 34px), then the active tab's terminals. Each pane is a card (`#13171e`, radius 8, 1px border, cyan
    when focused) with a 30px header showing the program icon, the pane's name,
    its title in grey, and its status on the right.
 4. **The channel**, 380px (drag between 280 and 640), on `#13171e`. A 34px
@@ -47,8 +56,10 @@ the terminals Geist Mono 13.
 
 - Clicking a room opens it: the title bar and the channel switch to it at
   once. Until you pick one, the most recently active room is open.
-- Clicking an agent focuses it: its space and tab become active, so its
-  terminals fill the work column. The app's next-agent keys walk the agents in
+- On the network, a working agent's ring pulses (1.8s), a blocked one bounces
+  6px (0.9s), a done one is steady green and an idle one is faint grey.
+- Clicking an agent, in the rail or on the network, focuses it: its space and
+  tab become active, so its terminals fill the work column. The app's next-agent keys walk the agents in
   the rail's order. The Dock icon shows how many agents need you.
 - The rooms list reads again every minute, and the channel every 15 seconds,
   while the window is shown. The channel opens on its newest message.
@@ -65,15 +76,18 @@ the terminals Geist Mono 13.
   - a `block` with the mod and `props: { role: "bar" }` (40px, `window_drag`);
   - a `row` holding:
     - a `block` with `role: "rooms"` (248px);
-    - a `column` (not resizable) holding a `block` with the shipped `tabs` mod
-      (34px) and a `block` with `content: { tab: "active", pane: { … } }`,
+    - a `column` (not resizable) holding a `block` with `role: "network"`
+      (200px), a `block` with the shipped `tabs` mod (34px) and a `block` with `content: { tab: "active", pane: { … } }`,
       whose `pane.header` is the mod with `role: "pane"`;
     - a `block` with `role: "channel"` (380px).
 - **One mod** (`mods/mycelium/`), picked by `props().role`:
   - `main.js`, every part;
   - `demo.js`, the invented data;
+  - `hyphae.svg`, the network (2400 by 240), and `anchors.js`, the forks a
+    node may sit on;
   - `mark.png`, the mark;
-  - `fonts/`, IBM Plex Sans (Regular, Medium, SemiBold) with its OFL license.
+  - `fonts/`, IBM Plex Sans (Regular, Medium, SemiBold) and Cormorant Garamond
+    SemiBold Italic, with their OFL licenses.
 - **Herdr data:** `agents()`, `panes()` and `theme()`. The status colors come
   from the layout's `working`, `blocked`, `done` and `idle`.
 - **Herdr commands:** `run("agent.focus", { terminal })`, `setAgentOrder` and
@@ -90,6 +104,15 @@ the terminals Geist Mono 13.
   Both only read. They find the hub and the person the way the CLI always
   does, and nothing is sent anywhere. Reading messages doesn't move anyone's
   read position.
+- **Motion:** `.loop("opacity", …)` for the pulse and `.loop("top", …)` for the
+  bounce. There's no redraw timer.
+- **Art:** `tools/grow-network.mjs` grows the hyphae from a fixed seed: six
+  spores from the left edge and eight across the band, each a random walk that
+  forks up to three levels, capped at 150 forks. It writes `hyphae.svg` and
+  `anchors.js`. Run it from the repo root with `node tools/grow-network.mjs`.
+  The band places nodes on those forks left to right, skipping any within
+  140 by 55px of one already placed, as far as its width allows (measured with
+  `on_size_change`).
 - **Scrolling:** a `ScrollHandle` on the channel. After a new read, render
   asks for `scroll_to_item` on the last message.
 
@@ -106,7 +129,9 @@ the terminals Geist Mono 13.
   lines far apart. Leave it unset for body text.
 - A message's text wraps only when its column has `min_w(0)` and the text has
   `w_full()` and `whitespace_normal()`.
-- If the mark doesn't show after copying the folder in while Herdr is running,
+- About six nodes fit over a 1000px work column. Every agent is always in the
+  rail.
+- If the art or the mark doesn't show after copying the folder in while Herdr is running,
   Herdr may have tried to load it mid-copy. Restart Herdr, or save the image
   again.
 - Asset paths are `mods/mycelium/…`. Renaming the mod's folder means renaming
@@ -119,8 +144,9 @@ the terminals Geist Mono 13.
 - The rail lists your rooms and the channel shows the open room's messages
   within a few seconds of switching to the layout.
 - Clicking another room changes the title bar and the channel at once.
-- Every Herdr agent is a row in the rail with its status, and clicking one
-  shows its terminals.
+- Every Herdr agent is a row in the rail with its status, and a node on the
+  network while there's room. Clicking either shows its terminals.
+- A blocked agent's node bounces with "needs you", and a working one pulses.
 - Without the `mycelium` CLI, the rail and the channel say why, and the
   terminals work as usual.
 - **Mycelium: show demo data** shows the invented rooms, and running it again

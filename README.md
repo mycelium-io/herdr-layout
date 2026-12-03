@@ -6,7 +6,7 @@ coding agents, from the people who make
 
 | Layout | |
 | --- | --- |
-| [Mycelium](mycelium/) | laid out like the Mycelium app: your rooms on the left, the open room's channel on the right, terminals between |
+| [Mycelium](mycelium/) | laid out like the Mycelium app, with your rooms, the open room's channel and your agents glowing on a mycelial network over the terminals |
 
 Each layout folder is laid out like `~/.config/herdr-app`, with a `RECIPE.md`
 that's enough to build it again from an empty folder.

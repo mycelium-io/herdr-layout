@@ -51,6 +51,8 @@
           "type": "column",
           "resizable": false,
           "children": [
+            { "id": "myc-network", "type": "block", "size": { "px": 200 },
+              "content": { "mod": "mycelium", "props": { "role": "network" } } },
             { "id": "myc-tabs", "type": "block", "size": { "px": 34 }, "content": { "mod": "tabs" } },
             { "id": "myc-terminals", "type": "block", "padding": [8, 10],
               "content": { "tab": "active",

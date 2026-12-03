@@ -3,6 +3,7 @@
 //   "bar"      the title bar: the mark, then where you are
 //   "rooms"    the left rail: your rooms, then this window's agents
 //   "channel"  the right panel: the open room's channel
+//   "network"  the banner over the terminals: agents as nodes on mycelial art
 //   "pane"     each terminal's header
 //
 // The Mycelium half only reads. It runs `mycelium ls --json` and
@@ -14,8 +15,10 @@ import { View, div, image, svg } from "gpui-kit";
 import { h_flex, v_flex, ScrollHandle } from "gpui-base";
 import { agents, checking, exec, nextCommand, panes, props, run, setAgentOrder, setBadge, shared, setShared, theme, window } from "herdr";
 import { DEMO_AGENTS, DEMO_ROOMS, DEMO_MESSAGES } from "./demo.js";
+import { ANCHORS } from "./anchors.js";
 
 const MOD = "mods/mycelium";
+const SERIF = "Cormorant Garamond";
 const ROOMS_MS = 60_000;
 const CHANNEL_MS = 15_000;
 const EXEC_MS = 15_000;
@@ -168,7 +171,116 @@ export default class Mycelium extends View {
     if (role === "bar") return this.bar();
     if (role === "rooms") return this.rail();
     if (role === "channel") return this.channelPanel();
+    if (role === "network") return this.network();
     return this.pane();
+  }
+
+  // ── The network band ────────────────────────────────────────────────────
+
+  network() {
+    const t = theme();
+    const list = herd();
+    const count = (s) => list.filter((a) => a.status === s).length;
+    // A node and its label take about 140 by 50px, so skip forks that would
+    // land on one already taken. Forks sit high and low, so nodes fill two
+    // rows. Agents past the band's width are still in the rail.
+    const width = this.size?.width ?? 1000;
+    const spots = [];
+    for (const [x, y] of ANCHORS) {
+      if (x > width - 140) break;
+      if (spots.every(([sx, sy]) => Math.abs(sx - x) >= 140 || Math.abs(sy - y) >= 55)) spots.push([x, y]);
+    }
+    const placed = list.slice(0, spots.length);
+
+    return div()
+      .id("myc-network")
+      .relative()
+      .size_full()
+      .overflow_hidden()
+      .bg(t.canvas)
+      .on_size_change((size, cx) => {
+        this.size = size;
+        cx.notify();
+      })
+      .child(image(`${MOD}/hyphae.svg`).absolute().left(0).top(-20).w(2400).h(240))
+      .child(
+        v_flex()
+          .absolute()
+          .left(26)
+          .top(22)
+          .gap(4)
+          .child(div().font_family(SERIF).italic().font_weight(600).text_size(32).text_color(t.foreground).child("The network"))
+          .child(div().text_size(13).text_color(t.muted).child(list.length === 1 ? "1 agent on it" : `${list.length} agents on it`)),
+      )
+      .child(
+        h_flex()
+          .absolute()
+          .right(22)
+          .top(22)
+          .gap(16)
+          .text_size(12)
+          .children(
+            [
+              ["working", "working"],
+              ["blocked", "need you"],
+              ["done", "done"],
+            ].map(([s, word]) =>
+              h_flex()
+                .gap(6)
+                .items_center()
+                .child(div().size(7).rounded(4).bg(statusColor(s)))
+                .child(div().text_color(t.muted).child(`${count(s)} ${word}`)),
+            ),
+          ),
+      )
+      .children(placed.map((a, i) => this.node(a, spots[i])));
+  }
+
+  node(a, [x, y]) {
+    const t = theme();
+    const color = statusColor(a.status);
+    const blocked = a.status === "blocked";
+    const working = a.status === "working";
+    const halo = div()
+      .id(`myc-halo-${a.address}`)
+      .absolute()
+      .left(0)
+      .top(0)
+      .size(24)
+      .rounded(12)
+      .border(1)
+      .border_color(color)
+      .when(working, (el) => el.loop("opacity", { from: 0.15, to: 0.9, period: 1800 }))
+      .when(!working, (el) => el.opacity(blocked ? 0.9 : 0.35));
+    const dot = div().absolute().left(7).top(7).size(10).rounded(5).bg(color);
+    const mark = div().relative().size(24).child(halo).child(dot);
+    if (blocked) mark.id(`myc-jump-${a.address}`).loop("top", { from: 0, to: -6, period: 900 });
+
+    return v_flex()
+      .id(`myc-node-${a.address}`)
+      .absolute()
+      .left(x - 12)
+      .top(y - 20 - 12)
+      .w(140)
+      .gap(5)
+      .items_start()
+      .cursor_pointer()
+      .on_click(() => {
+        if (!demo()) run("agent.focus", { terminal: a.address });
+      })
+      .child(mark)
+      .child(
+        h_flex()
+          .gap(5)
+          .items_center()
+          .px(6)
+          .py(2)
+          .rounded(6)
+          .bg("#0b0d12cc")
+          .child(programIcon(a.program, 12, t.muted))
+          .child(div().text_size(11).font_weight(500).text_color(t.foreground).truncate().child(a.tab_name))
+          .when(blocked, (el) => el.child(div().text_size(11).text_color(color).child("needs you"))),
+      );
   }
 
   // ── The title bar ───────────────────────────────────────────────────────
